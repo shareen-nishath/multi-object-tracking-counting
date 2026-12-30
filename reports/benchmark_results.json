@@ -1,0 +1,180 @@
+{
+  "video": "data\\sample\\vehicles_720p.mp4",
+  "ground_truth": {
+    "video_name": "vehicles_720p.mp4",
+    "source": "Roboflow Supervision Public Sample Asset (vehicles.mp4, downscaled 4K -> 720p preserving 25 FPS and all 538 frames)",
+    "description": "Multi-lane highway traffic clip (21.52 s, 538 frames, 1280x720, 25 FPS)",
+    "line_start": [
+      0.05,
+      0.62
+    ],
+    "line_end": [
+      0.95,
+      0.62
+    ],
+    "anchor": "bottom_center",
+    "classes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "max_frames": 0,
+    "manual_total_crossed": 10,
+    "manual_in": 7,
+    "manual_out": 3,
+    "manual_class_breakdown": {
+      "car": 8,
+      "truck": 2
+    },
+    "audit_method": "Manual visual inspection of 6 full-video contact sheets (every 12th frame across F0000-F0528) plus boundary-frame zoom checks (F0000, F0003, F0006, F0009, F0040, F0044, F0400, F0406).",
+    "events": [
+      {
+        "order": 1,
+        "approx_frame": "F0005-F0009",
+        "direction": "out",
+        "class": "car",
+        "note": "Dark grey car starting just below the tripwire at F0000 (boundary-start edge case)"
+      },
+      {
+        "order": 2,
+        "approx_frame": "F0012-F0020",
+        "direction": "in",
+        "class": "truck",
+        "note": "White box truck in outer left lane"
+      },
+      {
+        "order": 3,
+        "approx_frame": "F0016-F0022",
+        "direction": "in",
+        "class": "car",
+        "note": "Black car in inner left lane"
+      },
+      {
+        "order": 4,
+        "approx_frame": "F0032-F0038",
+        "direction": "in",
+        "class": "car",
+        "note": "White car trailing closely behind black car (partially occluded at F0000-F0012)"
+      },
+      {
+        "order": 5,
+        "approx_frame": "F0054-F0060",
+        "direction": "out",
+        "class": "car",
+        "note": "Grey hatchback entering bottom-right around F0036 and moving up"
+      },
+      {
+        "order": 6,
+        "approx_frame": "F0212-F0218",
+        "direction": "in",
+        "class": "car",
+        "note": "Dark sedan in left lane"
+      },
+      {
+        "order": 7,
+        "approx_frame": "F0350-F0360",
+        "direction": "in",
+        "class": "car",
+        "note": "Dark grey car in left lane"
+      },
+      {
+        "order": 8,
+        "approx_frame": "F0405-F0408",
+        "direction": "out",
+        "class": "car",
+        "note": "White car in right carriageway moving away"
+      },
+      {
+        "order": 9,
+        "approx_frame": "F0420-F0430",
+        "direction": "in",
+        "class": "truck",
+        "note": "White TransProm box truck in outer left lane"
+      },
+      {
+        "order": 10,
+        "approx_frame": "F0490-F0498",
+        "direction": "in",
+        "class": "car",
+        "note": "Dark blue/black car in inner left lane"
+      }
+    ],
+    "notes": [
+      "Event #1 (dark grey car, OUT) starts right below y=0.62 at frame 0, making it a realistic startup-boundary edge case for trackers requiring minimum track age before counting.",
+      "Event #4 (white car, IN) is heavily occluded behind Event #3 (black car) in frames F0000-F0012 before separating cleanly above the counting line.",
+      "Distant vehicles moving beneath the overhead gantry (top ~35% of frame) do not reach the y=0.62 counting line before the clip ends and are excluded from the crossing GT."
+    ]
+  },
+  "comparison": [
+    {
+      "method": "YOLOv8n + BYTETRACK",
+      "tracker": "bytetrack",
+      "count_in": 7,
+      "count_out": 3,
+      "total_crossed": 10,
+      "manual_gt": 10,
+      "error": 0,
+      "abs_error": 0,
+      "accuracy_pct": 100.0,
+      "unique_confirmed_ids": 21,
+      "raw_seen_ids": 23,
+      "avg_fps": 7.0,
+      "elapsed_sec": 76.91
+    },
+    {
+      "method": "YOLOv8n + SORT",
+      "tracker": "sort",
+      "count_in": 6,
+      "count_out": 3,
+      "total_crossed": 9,
+      "manual_gt": 10,
+      "error": -1,
+      "abs_error": 1,
+      "accuracy_pct": 90.0,
+      "unique_confirmed_ids": 17,
+      "raw_seen_ids": 17,
+      "avg_fps": 10.72,
+      "elapsed_sec": 50.18
+    },
+    {
+      "method": "YOLOv8n + BOTSORT",
+      "tracker": "botsort",
+      "count_in": 7,
+      "count_out": 3,
+      "total_crossed": 10,
+      "manual_gt": 10,
+      "error": 0,
+      "abs_error": 0,
+      "accuracy_pct": 100.0,
+      "unique_confirmed_ids": 19,
+      "raw_seen_ids": 23,
+      "avg_fps": 10.62,
+      "elapsed_sec": 50.68
+    },
+    {
+      "method": "Naive Detection Only",
+      "tracker": "none",
+      "count_in": 1406,
+      "count_out": 0,
+      "total_crossed": 1406,
+      "manual_gt": 10,
+      "error": 1396,
+      "abs_error": 1396,
+      "accuracy_pct": 0.0,
+      "unique_confirmed_ids": 1406,
+      "raw_seen_ids": 1406,
+      "avg_fps": 7.0,
+      "elapsed_sec": 76.91
+    }
+  ],
+  "bytetrack_class_counts": {
+    "car": 8,
+    "truck": 2
+  },
+  "figures": [
+    "reports\\figures\\count_comparison.png",
+    "reports\\figures\\cumulative_counts.png",
+    "reports\\figures\\class_and_stability.png"
+  ]
+}

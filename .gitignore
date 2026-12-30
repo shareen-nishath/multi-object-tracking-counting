@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Model weights & Ultralytics local cache
+*.pt
+*.onnx
+*.engine
+.ultralytics/
+runs/
+
+# Raw/generated large media (keep data/ground_truth and reports/figures)
+data/sample/*.mp4
+data/sample/*.avi
+data/sample/*.mov
+outputs/*.mp4
+outputs/*.avi
+outputs/*.mov
+outputs/audit_frames/
+
+# Logs & temp
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / OS
+.vscode/
+.idea/

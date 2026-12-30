@@ -1,0 +1,58 @@
+{
+  "video": {
+    "path": "data\\sample\\vehicles_720p.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 25.0,
+    "total_frames": 538,
+    "duration_sec": 21.52
+  },
+  "model": "yolov8n.pt",
+  "tracker": "sort",
+  "confidence_threshold": 0.3,
+  "classes_filter": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "processed_frames": 538,
+  "frame_stride": 1,
+  "elapsed_sec": 50.18,
+  "avg_processing_fps": 10.72,
+  "naive_detection_sum": 1406,
+  "video_codec_backend": null,
+  "counts": {
+    "mode": "line",
+    "total_crossed": 9,
+    "count_in": 6,
+    "count_out": 3,
+    "unique_confirmed_ids": 17,
+    "raw_seen_ids": 17,
+    "class_counts_crossed": {
+      "car": 7,
+      "truck": 2
+    },
+    "class_counts_in": {
+      "car": 4,
+      "truck": 2
+    },
+    "class_counts_out": {
+      "car": 3
+    },
+    "class_counts_unique": {
+      "bus": 2,
+      "car": 12,
+      "truck": 3
+    },
+    "line_start_px": [
+      64.0,
+      446.4
+    ],
+    "line_end_px": [
+      1216.0,
+      446.4
+    ],
+    "events_count": 9
+  }
+}

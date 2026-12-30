@@ -1,0 +1,42 @@
+# Default configuration for Multi-Object Tracking & Counting Pipeline
+
+model:
+  weights: "yolov8n.pt"          # Options: yolov8n.pt, yolov8s.pt, yolov8m.pt, yolo11n.pt
+  confidence: 0.30               # Detection confidence threshold (low enough for ByteTrack stage 2)
+  iou: 0.50                      # NMS IoU threshold
+  imgsz: 640                     # Inference resolution
+  device: "auto"                 # "auto", "cpu", "cuda", "0"
+  # COCO class IDs: 0=person, 1=bicycle, 2=car, 3=motorcycle, 5=bus, 7=truck
+  classes: [2, 3, 5, 7]          # Default: vehicles; use [0] for people counting
+
+tracker:
+  type: "bytetrack"              # Options: "bytetrack", "sort", "botsort"
+  # ByteTrack parameters (used when type == "bytetrack")
+  track_activation_threshold: 0.25
+  lost_track_buffer: 45          # Frames to keep lost tracks alive (occlusion recovery)
+  minimum_matching_threshold: 0.80
+  minimum_consecutive_frames: 2  # Suppress 1-frame spurious detections
+  # SORT parameters (used when type == "sort")
+  sort_max_age: 30
+  sort_min_hits: 3
+  sort_iou_threshold: 0.25
+
+counter:
+  mode: "line"                   # "line" (tripwire crossing) or "unique" (total confirmed IDs)
+  line_start: [0.05, 0.62]       # Normalized [x, y] coordinates (0.0 to 1.0)
+  line_end: [0.95, 0.62]         # Normalized [x, y] coordinates (0.0 to 1.0)
+  anchor: "bottom_center"        # "bottom_center" (ground plane) or "center"
+  min_track_age: 3               # Minimum frames observed before a track can be counted
+  min_line_offset_px: 6.0        # Hysteresis band around the line to prevent jitter double-counts
+  count_direction_labels:
+    positive: "IN / DOWN"
+    negative: "OUT / UP"
+
+video:
+  max_frames: 0                  # 0 = process full video; >0 = cap for quick preview
+  frame_stride: 1                # 1 = process every frame
+  trail_length: 25               # Motion trajectory length in frames
+  show_trails: true
+  show_confidence: true
+  show_hud: true
+  codec: "h264"                  # "h264" (PyAV browser-compatible) with automatic "mp4v" fallback
